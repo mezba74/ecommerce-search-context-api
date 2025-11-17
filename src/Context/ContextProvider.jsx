@@ -4,7 +4,16 @@ import { CartUpdateContext } from './CreateContext';
 const ContextProvider = ({ children }) => {
     const [carts, setCarts] = useState([])
     const handleCartUpdate = (product) => {
-        setCarts((prev) => [...prev, product])
+        setCarts((prev) => {
+            const exists = prev.some((item) => item.id === product.id)
+            if (exists) {
+                return prev.map((item) => item.id === product.id ? { ...item, cartQuantity: item.cartQuantity + 1 } : item)
+            }
+            else {
+                return [...prev, { ...product, cartQuantity: 1 }]
+            }
+        })
+
     }
 
     const handleSearch = (e) => {
